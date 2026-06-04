@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dengue LFA Competency Assessment — Abbott BIOLINE Dengue Duo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f7f3ec;
+    --paper: #ffffff;
+    --ink: #15212e;
+    --ink-muted: #5a6677;
+    --ink-soft: #8693a3;
+    --accent: #0f4c5c;
+    --accent-deep: #0a3540;
+    --accent-soft: #e3ecee;
+    --success: #2d5f3f;
+    --success-soft: #e2ecdf;
+    --error: #a8392f;
+    --error-soft: #f3e0dc;
+    --warn: #b88516;
+    --warn-soft: #f5ebd2;
+    --border: #e6dfd0;
+    --border-strong: #c9bda5;
+    --radius: 4px;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+    font-size: 15px;
+    min-height: 100vh;
+    background-image:
+      radial-gradient(circle at 15% 10%, rgba(15,76,92,0.04), transparent 40%),
+      radial-gradient(circle at 85% 90%, rgba(168,57,47,0.03), transparent 40%);
+  }
+
+  .container { max-width: 860px; margin: 0 auto; padding: 48px 24px 96px; }
+
+  /* ---------- Header ---------- */
+  header.masthead {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 24px;
+    margin-bottom: 40px;
+  }
+  .eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+  h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: clamp(28px, 4vw, 40px);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin: 0 0 8px;
+    color: var(--ink);
+  }
+  .subtitle {
+    color: var(--ink-muted);
+    font-size: 16px;
+    margin: 0;
+  }
+
+  /* ---------- Intro panel ---------- */
+  .panel {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 32px;
+    margin-bottom: 24px;
+  }
+  .panel h2 {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 22px;
+    margin: 0 0 16px;
+    letter-spacing: -0.01em;
+  }
+  .panel p { color: var(--ink-muted); margin: 0 0 12px; }
+  .panel ul { color: var(--ink-muted); padding-left: 20px; margin: 0 0 16px; }
+  .panel li { margin-bottom: 6px; }
+  .panel strong { color: var(--ink); font-weight: 600; }
+
+  .key-callout {
+    border-left: 3px solid var(--accent);
+    background: var(--accent-soft);
+    padding: 14px 18px;
+    margin: 20px 0 0;
+    font-size: 14px;
+    color: var(--accent-deep);
+  }
+
+  /* ---------- Buttons ---------- */
+  button {
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    border: none;
+    background: none;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: white;
+    padding: 12px 28px;
+    font-size: 15px;
+    font-weight: 500;
+    border-radius: var(--radius);
+    letter-spacing: 0.01em;
+    transition: background 0.15s ease;
+  }
+  .btn-primary:hover { background: var(--accent-deep); }
+  .btn-secondary {
+    background: transparent;
+    color: var(--accent);
+    border: 1px solid var(--border-strong);
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: 500;
+    border-radius: var(--radius);
+  }
+  .btn-secondary:hover { background: var(--accent-soft); }
+
+  /* ---------- Progress ---------- */
+  .progress-wrap {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+  .progress-bar {
+    height: 2px;
+    background: var(--border);
+    margin-bottom: 32px;
+    position: relative;
+  }
+  .progress-fill {
+    position: absolute;
+    top: 0; left: 0; height: 100%;
+    background: var(--accent);
+    transition: width 0.3s ease;
+  }
+
+  /* ---------- Question card ---------- */
+  .question {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+    margin-bottom: 20px;
+  }
+  .q-number {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .q-prompt {
+    font-family: 'Fraunces', serif;
+    font-size: 19px;
+    font-weight: 500;
+    margin: 0 0 20px;
+    letter-spacing: -0.01em;
+  }
+
+  /* ---------- Image placeholder ---------- */
+  .image-frame {
+    background: linear-gradient(135deg, #f0ebe0 0%, #e8e1d2 100%);
+    border: 1px dashed var(--border-strong);
+    border-radius: var(--radius);
+    aspect-ratio: 16 / 9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    margin-bottom: 24px;
+    color: var(--ink-soft);
+    text-align: center;
+    padding: 16px;
+    background-image:
+      linear-gradient(135deg, #f0ebe0 0%, #e8e1d2 100%),
+      repeating-linear-gradient(45deg, transparent 0 12px, rgba(0,0,0,0.02) 12px 13px);
+  }
+  .image-frame img { max-width: 100%; max-height: 100%; display: block; }
+  .image-frame.has-image { background: var(--paper); border-style: solid; padding: 0; }
+  .placeholder-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .placeholder-hint { font-size: 13px; color: var(--ink-soft); }
+
+  /* ---------- Cassettes ---------- */
+  .cassettes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  @media (max-width: 640px) {
+    .cassettes { grid-template-columns: 1fr; }
+  }
+  .cassette {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    background: #fbf8f1;
+  }
+  .cassette-title {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  .line-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    gap: 12px;
+  }
+  .line-row:last-child { margin-bottom: 0; }
+  .line-label {
+    font-size: 14px;
+    color: var(--ink);
+    flex: 1;
+  }
+  .line-label small {
+    display: block;
+    font-size: 11px;
+    color: var(--ink-soft);
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.05em;
+  }
+  .toggle-group {
+    display: flex;
+    gap: 4px;
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 2px;
+  }
+  .toggle-btn {
+    padding: 6px 14px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink-muted);
+    border-radius: 2px;
+    transition: all 0.12s ease;
+    background: transparent;
+  }
+  .toggle-btn:hover { color: var(--ink); }
+  .toggle-btn.selected {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .toggle-btn.selected.present { background: var(--accent); }
+  .toggle-btn.selected.absent { background: var(--ink); }
+
+  /* ---------- Submit ---------- */
+  .submit-bar {
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .submit-warning {
+    color: var(--error);
+    font-size: 13px;
+    margin: 0;
+  }
+
+  /* ---------- Results ---------- */
+  .result-hero {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 40px;
+    text-align: center;
+    margin-bottom: 24px;
+  }
+  .result-status {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .result-status.pass { color: var(--success); }
+  .result-status.fail { color: var(--error); }
+  .result-score {
+    font-family: 'Fraunces', serif;
+    font-size: 72px;
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    margin: 0 0 8px;
+  }
+  .result-score.pass { color: var(--success); }
+  .result-score.fail { color: var(--error); }
+  .result-detail { color: var(--ink-muted); font-size: 15px; margin: 0; }
+
+  .breakdown-title {
+    font-family: 'Fraunces', serif;
+    font-size: 20px;
+    font-weight: 500;
+    margin: 0 0 16px;
+  }
+  .breakdown-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+  }
+  .breakdown-item:last-child { border-bottom: none; }
+  .breakdown-q {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    color: var(--ink-muted);
+  }
+  .breakdown-score { font-weight: 500; }
+  .breakdown-score.perfect { color: var(--success); }
+  .breakdown-score.partial { color: var(--warn); }
+  .breakdown-score.poor { color: var(--error); }
+  .breakdown-detail {
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-top: 4px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .wrong { color: var(--error); }
+  .right { color: var(--success); }
+
+  /* ---------- Misc ---------- */
+  .hidden { display: none !important; }
+  footer.foot {
+    margin-top: 40px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    color: var(--ink-soft);
+    font-size: 12px;
+    letter-spacing: 0.05em;
+  }
+
+  /* ---------- Clickable breakdown + Review modal ---------- */
+  .breakdown-item {
+    cursor: pointer;
+    margin: 0 -12px;
+    padding: 12px;
+    border-radius: var(--radius);
+    transition: background 0.12s ease;
+  }
+  .breakdown-item:hover { background: var(--accent-soft); }
+  .breakdown-item:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .review-hint {
+    color: var(--ink-muted);
+    font-size: 13px;
+    margin: -8px 0 8px;
+    font-style: italic;
+  }
+
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(21, 33, 46, 0.55);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 24px;
+    animation: fadeIn 0.18s ease;
+  }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes slideUp {
+    from { transform: translateY(10px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+  .modal {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    max-width: 720px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 32px;
+    position: relative;
+    animation: slideUp 0.22s ease;
+  }
+  .modal-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 20px;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.12s ease;
+  }
+  .modal-close:hover { background: var(--border); }
+  .modal-eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .modal-title {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 500;
+    margin: 0 0 20px;
+    letter-spacing: -0.01em;
+  }
+  .modal-image {
+    background: linear-gradient(135deg, #f0ebe0 0%, #e8e1d2 100%);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    aspect-ratio: 16 / 9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 24px;
+    overflow: hidden;
+  }
+  .modal-image img { max-width: 100%; max-height: 100%; display: block; }
+  .modal-image .placeholder-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  .review-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+  .review-table th, .review-table td {
+    text-align: left;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .review-table th {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+  .review-table tr.row-wrong { background: var(--error-soft); }
+  .review-table .status-correct { color: var(--success); font-weight: 500; }
+  .review-table .status-wrong { color: var(--error); font-weight: 500; }
+
+  @media print {
+    body { background: white; }
+    .btn-primary, .btn-secondary { display: none; }
+    .panel, .result-hero, .question { border: 1px solid #ccc; page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header class="masthead">
+    <div class="eyebrow">Laboratory Competency Assessment</div>
+    <h1>Dengue Rapid Test Interpretation</h1>
+    <p class="subtitle">Abbott BIOLINE Dengue Duo · NS1 Ag &amp; IgG/IgM line reading</p>
+  </header>
+
+  <!-- ============ INTRO ============ -->
+  <section id="intro">
+    <div class="panel">
+      <h2>Before you begin</h2>
+      <p>This assessment evaluates your ability to read individual test and control lines on the Abbott BIOLINE Dengue Duo cassette. You will be shown <strong>15 cassette photographs</strong>, including positive samples, negative samples, and quality-control runs.</p>
+      <p>For each photograph, indicate whether each line is <strong>Present</strong> or <strong>Absent</strong> across the two test windows:</p>
+      <ul>
+        <li><strong>NS1 Ag window</strong> — Control (C) and Test (T) lines</li>
+        <li><strong>IgM/IgG window</strong> — Control (C), IgM (M), and IgG (G) lines</li>
+      </ul>
+      <div class="key-callout">
+        <strong>Reading rule:</strong> Any visible coloured line, however faint, is recorded as <em>Present</em>. Only a completely blank line position is recorded as <em>Absent</em>.
+      </div>
+      <p style="margin-top:20px">You must score <strong>90% or higher</strong> across all 75 line judgements (5 lines × 15 questions) to pass.</p>
+      <div style="margin-top:24px">
+        <button class="btn-primary" onclick="startQuiz()">Begin assessment</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ QUIZ ============ -->
+  <section id="quiz" class="hidden">
+    <div class="progress-wrap">
+      <span id="progressText">0 / 15 answered</span>
+      <span id="questionCount">15 questions</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+
+    <div id="questionsContainer"></div>
+
+    <div class="submit-bar">
+      <p class="submit-warning hidden" id="submitWarning">Please answer every line on every question before submitting.</p>
+      <div style="margin-left:auto">
+        <button class="btn-primary" onclick="submitQuiz()">Submit assessment</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ RESULTS ============ -->
+  <section id="results" class="hidden">
+    <div class="result-hero">
+      <div class="result-status" id="resultStatus">Result</div>
+      <div class="result-score" id="resultScore">0%</div>
+      <p class="result-detail" id="resultDetail">0 of 75 line judgements correct</p>
+    </div>
+
+    <div class="panel">
+      <h3 class="breakdown-title">Per-question breakdown</h3>
+      <p class="review-hint">Click any question to re-examine the photo and your answers.</p>
+      <div id="breakdownContainer"></div>
+      <div style="margin-top:24px; display:flex; gap:12px; flex-wrap:wrap;">
+        <button class="btn-secondary" onclick="window.print()">Print result</button>
+        <button class="btn-secondary" onclick="location.reload()">Restart assessment</button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">v1.0 · Abbott BIOLINE Dengue Duo competency module</footer>
+</div>
+
+<!-- Review modal -->
+<div id="modal" class="modal-backdrop hidden" onclick="if(event.target===this)closeReview()"></div>
+
+<script>
+// ============================================================
+//  CONFIG — EDIT THIS SECTION TO WIRE UP YOUR REAL PHOTOS
+//  AND CORRECT ANSWERS BEFORE DEPLOYING
+// ============================================================
+//
+//  For each of the 15 questions, set:
+//    image       : URL or relative path to the photo
+//                  (e.g. "images/q01.jpg"). Leave blank ("")
+//                  to keep the placeholder visible during testing.
+//    caption     : optional short caption shown under the image
+//    answers     : the correct reading for each of the 5 lines.
+//                  Use "present" or "absent".
+//
+//  Line keys:
+//    ns1_c  = NS1 Ag window — Control line
+//    ns1_t  = NS1 Ag window — Test line (NS1)
+//    abm_c  = IgM/IgG window — Control line
+//    abm_m  = IgM/IgG window — IgM line
+//    abm_g  = IgM/IgG window — IgG line
+// ============================================================
+
+const PASS_THRESHOLD = 0.90; // 90% — change here to adjust
+
+const QUESTIONS = [
+  // ---- Q1 ----
+  { image: "images/Q01.jpg", caption: "",
+    answers: { ns1_c: "present", ns1_t: "absent",  abm_c: "present", abm_g: "present",  abm_m: "present"  } },
+  // ---- Q2 ----
+  { image: "images/Q02.jpg", caption: "",
+    answers: { ns1_c: "present", ns1_t: "absent", abm_c: "present", abm_g: "present",  abm_m: "present"  } },
+  // ---- Q3 ----
+  { image: "images/Q03.jpg", caption: "",
+    answers: { ns1_c: "present", ns1_t: "absent",  abm_c: "present", abm_g: "present",  abm_m: "present" } },
+  // ---- Q4 ----
+  { image: "images/Q04.jpg", caption: "",
+    answers: { ns1_c: "present", ns1_t: "absent",  abm_c: "present", abm_g: "absent", abm_m: "absent"  } },
+  // ---- Q5 ----
+  { image: "images/Q05.jpg", caption: "",
+    answers: { ns1_c: "present", ns1_t: "present",  abm_c: "present", abm_g: "absent", abm_m: "absent" } },
+  // ---- Q6 ----
+  { image: "images/Q06.jpg", caption: "",
+    answers: { ns1_c: "present", ns1_t: "absent", abm_c: "present", abm_g: "absent",  abm_m: "absent" } },
+  // ---- Q7 ----
+  { image: "images/Q07.jpg", caption: "",
+    answers: { ns1_c: "present", ns1_t: "present", abm_c: "present", abm_g: "absent", abm_m: "absent" } },
+  // ---- Q8 ----
+  { image: "images/Q08.jpg", caption: "",
+    answers: { ns1_c: "present",  ns1_t: "absent",  abm_c: "present", abm_g: "present",  abm_m: "present"  } },
+  // ---- Q9 ----
+  { image: "images/Q09.jpg", caption: "",
+    answers: { ns1_c: "present", ns1_t: "present",  abm_c: "present",  abm_g: "present",  abm_m: "present"  } },
+  // ---- Q10 ----
+  { image: "images/Q10.jpg", caption: "",
+    answers: { ns1_c: "present", ns1_t: "absent",  abm_c: "present", abm_g: "absent",  abm_m: "absent"  } },
+  // ---- Q11 ----
+  { image: "images/Q11.jpg", caption: "",
+    answers: { ns1_c: "present", ns1_t: "present", abm_c: "present", abm_g: "present",  abm_m: "present"  } },
+  // ---- Q12 ----
+  { image: "images/Q12.jpg", caption: "",
+    answers: { ns1_c: "present", ns1_t: "absent",  abm_c: "present", abm_g: "absent", abm_m: "absent"  } },
+  // ---- Q13 ----
+  { image: "images/Q13.jpg", caption: "",
+    answers: { ns1_c: "present", ns1_t: "present",  abm_c: "present", abm_g: "absent",  abm_m: "present" } },
+  // ---- Q14 ----
+  { image: "images/Q14.jpg", caption: "",
+    answers: { ns1_c: "present", ns1_t: "present", abm_c: "present", abm_g: "absent", abm_m: "absent" } },
+  // ---- Q15 ----
+  { image: "images/Q15.jpg", caption: "",
+    answers: { ns1_c: "present", ns1_t: "absent",  abm_c: "present", abm_g: "absent",  abm_m: "absent"  } },
+];
+
+// ============================================================
+//  LINE DEFINITIONS — do not edit unless cassette format changes
+// ============================================================
+const LINE_DEFS = {
+  ns1: {
+    title: "NS1 Ag window",
+    lines: [
+      { key: "ns1_c", label: "Control line", code: "C" },
+      { key: "ns1_t", label: "NS1 test line", code: "T" },
+    ]
+  },
+  abm: {
+    title: "IgM / IgG window",
+    lines: [
+      { key: "abm_c", label: "Control line", code: "C" },
+      { key: "abm_m", label: "IgM line",     code: "M" },
+      { key: "abm_g", label: "IgG line",     code: "G" },
+    ]
+  }
+};
+
+// ============================================================
+//  RENDER & STATE
+// ============================================================
+const userAnswers = QUESTIONS.map(() => ({
+  ns1_c: null, ns1_t: null,
+  abm_c: null, abm_g: null, abm_m: null,
+}));
+
+function startQuiz() {
+  document.getElementById('intro').classList.add('hidden');
+  document.getElementById('quiz').classList.remove('hidden');
+  renderQuestions();
+  window.scrollTo(0, 0);
+}
+
+function renderQuestions() {
+  const c = document.getElementById('questionsContainer');
+  c.innerHTML = QUESTIONS.map((q, i) => renderQuestion(q, i)).join('');
+}
+
+function renderQuestion(q, idx) {
+  const n = String(idx + 1).padStart(2, '0');
+  const imgHTML = q.image
+    ? `<div class="image-frame has-image"><img src="${q.image}" alt="Cassette photo ${n}"></div>`
+    : `<div class="image-frame">
+         <div class="placeholder-label">Photo ${n}</div>
+         <div class="placeholder-hint">Replace via <code>QUESTIONS[${idx}].image</code></div>
+       </div>`;
+
+  const cassetteHTML = ['ns1','abm'].map(group => {
+    const def = LINE_DEFS[group];
+    const rows = def.lines.map(line => `
+      <div class="line-row">
+        <div class="line-label">${line.label}<small>${line.code}</small></div>
+        <div class="toggle-group" role="radiogroup" aria-label="${line.label}">
+          <button type="button" class="toggle-btn" data-q="${idx}" data-key="${line.key}" data-val="present"
+                  onclick="selectAnswer(${idx}, '${line.key}', 'present', this)">Present</button>
+          <button type="button" class="toggle-btn" data-q="${idx}" data-key="${line.key}" data-val="absent"
+                  onclick="selectAnswer(${idx}, '${line.key}', 'absent', this)">Absent</button>
+        </div>
+      </div>
+    `).join('');
+    return `<div class="cassette">
+              <div class="cassette-title">${def.title}</div>
+              ${rows}
+            </div>`;
+  }).join('');
+
+  return `
+    <div class="question" id="q-${idx}">
+      <div class="q-number">Question ${n} of 15</div>
+      <div class="q-prompt">Identify each line on the cassette below.</div>
+      ${imgHTML}
+      ${q.caption ? `<p style="color:var(--ink-muted);font-size:13px;margin:-12px 0 20px;font-style:italic">${q.caption}</p>` : ''}
+      <div class="cassettes">${cassetteHTML}</div>
+    </div>`;
+}
+
+function selectAnswer(qIdx, key, val, btn) {
+  userAnswers[qIdx][key] = val;
+  // update toggle visuals
+  const group = btn.parentElement;
+  group.querySelectorAll('.toggle-btn').forEach(b => {
+    b.classList.remove('selected', 'present', 'absent');
+  });
+  btn.classList.add('selected', val);
+  updateProgress();
+}
+
+function updateProgress() {
+  let answered = 0;
+  userAnswers.forEach(a => {
+    const allDone = Object.values(a).every(v => v !== null);
+    if (allDone) answered++;
+  });
+  document.getElementById('progressText').textContent = `${answered} / 15 answered`;
+  document.getElementById('progressFill').style.width = `${(answered/15)*100}%`;
+}
+
+function submitQuiz() {
+  // validate
+  const incomplete = userAnswers.findIndex(a => Object.values(a).some(v => v === null));
+  if (incomplete !== -1) {
+    document.getElementById('submitWarning').classList.remove('hidden');
+    document.getElementById(`q-${incomplete}`).scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return;
+  }
+  document.getElementById('submitWarning').classList.add('hidden');
+
+  // score
+  let totalLines = 0;
+  let correctLines = 0;
+  const perQ = [];
+
+  QUESTIONS.forEach((q, idx) => {
+    const ans = userAnswers[idx];
+    const correct = q.answers;
+    let qCorrect = 0;
+    const lineResults = {};
+    Object.keys(correct).forEach(k => {
+      totalLines++;
+      const ok = ans[k] === correct[k];
+      if (ok) { correctLines++; qCorrect++; }
+      lineResults[k] = ok;
+    });
+    perQ.push({ qCorrect, total: 5, lineResults });
+  });
+
+  const pct = correctLines / totalLines;
+  const passed = pct >= PASS_THRESHOLD;
+
+  // render results
+  document.getElementById('quiz').classList.add('hidden');
+  document.getElementById('results').classList.remove('hidden');
+
+  const statusEl = document.getElementById('resultStatus');
+  const scoreEl  = document.getElementById('resultScore');
+  statusEl.textContent = passed ? 'Pass' : 'Did not pass';
+  statusEl.classList.add(passed ? 'pass' : 'fail');
+  scoreEl.textContent = `${Math.round(pct * 100)}%`;
+  scoreEl.classList.add(passed ? 'pass' : 'fail');
+  document.getElementById('resultDetail').textContent =
+    `${correctLines} of ${totalLines} line judgements correct · pass threshold ${Math.round(PASS_THRESHOLD*100)}%`;
+
+  const labels = {
+    ns1_c: 'NS1 C', ns1_t: 'NS1 T',
+    abm_c: 'Ab C', abm_g: 'IgG', abm_m: 'IgM'
+  };
+  const breakdownHTML = perQ.map((r, i) => {
+    const cls = r.qCorrect === 5 ? 'perfect' : r.qCorrect >= 3 ? 'partial' : 'poor';
+    const lines = Object.entries(r.lineResults)
+      .map(([k, ok]) => `<span class="${ok ? 'right' : 'wrong'}">${labels[k]}${ok ? '✓' : '✗'}</span>`)
+      .join('  ');
+    return `<div class="breakdown-item" role="button" tabindex="0"
+        onclick="openReview(${i})"
+        onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openReview(${i});}">
+      <div>
+        <div class="breakdown-q">Q${String(i+1).padStart(2,'0')}</div>
+        <div class="breakdown-detail">${lines}</div>
+      </div>
+      <div class="breakdown-score ${cls}">${r.qCorrect} / 5</div>
+    </div>`;
+  }).join('');
+  document.getElementById('breakdownContainer').innerHTML = breakdownHTML;
+  window.scrollTo(0, 0);
+}
+
+// ============================================================
+//  REVIEW MODAL — opened by clicking a breakdown row
+// ============================================================
+function cap(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : ''; }
+
+function openReview(idx) {
+  const q = QUESTIONS[idx];
+  const ans = userAnswers[idx];
+  const correct = q.answers;
+  const n = String(idx + 1).padStart(2, '0');
+
+  const imgHTML = q.image
+    ? `<img src="${q.image}" alt="Cassette photo ${n}">`
+    : `<div class="placeholder-label">Photo ${n} — placeholder</div>`;
+
+  const rows = [];
+  ['ns1', 'abm'].forEach(group => {
+    const def = LINE_DEFS[group];
+    def.lines.forEach(line => {
+      const userVal = ans[line.key];
+      const correctVal = correct[line.key];
+      const ok = userVal === correctVal;
+      const windowLabel = def.title.replace(' window', '');
+      rows.push(`
+        <tr class="${ok ? 'row-correct' : 'row-wrong'}">
+          <td>${windowLabel} — ${line.label}</td>
+          <td>${cap(userVal)}</td>
+          <td>${cap(correctVal)}</td>
+          <td class="${ok ? 'status-correct' : 'status-wrong'}">${ok ? '✓ Correct' : '✗ Incorrect'}</td>
+        </tr>
+      `);
+    });
+  });
+
+  const modal = document.getElementById('modal');
+  modal.innerHTML = `
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" onclick="closeReview()" aria-label="Close review">×</button>
+      <div class="modal-eyebrow">Review · Question ${n}</div>
+      <h3 class="modal-title" id="modalTitle">Re-examine the cassette</h3>
+      <div class="modal-image">${imgHTML}</div>
+      <table class="review-table">
+        <thead>
+          <tr><th>Line</th><th>Your reading</th><th>Correct</th><th></th></tr>
+        </thead>
+        <tbody>${rows.join('')}</tbody>
+      </table>
+    </div>
+  `;
+  modal.classList.remove('hidden');
+  document.body.style.overflow = 'hidden';
+  // shift focus to close button for keyboard users
+  setTimeout(() => modal.querySelector('.modal-close')?.focus(), 50);
+}
+
+function closeReview() {
+  const modal = document.getElementById('modal');
+  modal.classList.add('hidden');
+  modal.innerHTML = '';
+  document.body.style.overflow = '';
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && !document.getElementById('modal').classList.contains('hidden')) {
+    closeReview();
+  }
+});
+</script>
+</body>
+</html>
